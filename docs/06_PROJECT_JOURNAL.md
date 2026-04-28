@@ -42,11 +42,47 @@ proceed against the roadmap without blockage.
 
 Open items for Week 1:
 - [ ] Gate 0 reality check: Vereš et al. 2025 supplementary data accessibility
-- [ ] Gate 0 reality check: numpyro + JAX local install validation
+- [x] Gate 0 reality check: numpyro + JAX local install validation
 - [ ] Gate 0 reality check: NEOMOD3 access (email Nesvorný team if needed)
-- [ ] Gate 0 reality check: MPC NEOCP archive reachable
-- [ ] Push skeleton to public GitHub `Ricko12vPL/neo-triage`
-- [ ] Verify CI green on first push
+- [x] Gate 0 reality check: MPC NEOCP archive reachable
+- [x] Push skeleton to public GitHub `Ricko12vPL/neo-triage`
+- [x] Verify CI green on first push
+
+---
+
+## Week 1 (2026-04-27 → 2026-05-03)
+
+**Hours spent:** ~3h (Phase 1 launch script execution, 2026-04-28)
+**Progress vs week's exit criteria:** GREEN
+
+### Wins
+- Repository public at https://github.com/Ricko12vPL/neo-triage (commit `4c1e0ae`)
+- 33 spec docs + 4 strategic docs + repo skeleton committed atomically (`837dac7`)
+- Connector ABC base class shipped with 17 unit tests (success path + failure modes + provenance verification)
+- First real connector (JplSbdbConnector) shipped with 13 unit tests (parse, validate, fetch, end-to-end mocked HTTP)
+- 30/30 unit tests passing locally and on CI matrix (Python 3.12 + 3.13)
+- GitHub Actions CI green on second push (after fixing nav homepage and test-glob conditions — see `4c1e0ae`)
+- Local dev environment validated: Python 3.12.2, numpyro 0.19.0, jax 0.4.38, all imports working
+- Gate 0 environment checks: ALL PASS (Python 3.12+, git, gh auth, JPL SBDB 200, MPC NEOCP 200)
+- Gate 1 tests/lint/types: ALL PASS locally and on CI
+- Gate 2 no secrets check: PASS (`.env`, `.archive-*`, `.claude/`, `.playwright-mcp/` all gitignored)
+
+### Blockers
+- None.
+
+### Risks watch
+- R-1 (competing paper): no scan yet, do at end-of-month checkpoint per protocol.
+- R-2 (NEOCP data): MPC root reachable, but Vereš 2025 supplementary data accessibility still unconfirmed. Week 2 first-day task.
+- R-12 (burnout): post-hackathon energy still recovering, but Phase 1 launch was largely automated by the JSON LOAD. Sustainability OK.
+
+### Reflection
+Launch went smoothly because the repo skeleton was prepared in advance and the JSON LOAD scripted every step deterministically. The discipline of Gate 0/1/2 checks before any GitHub push paid off — caught zero issues, but the protocol is now embedded. The two CI failures on first push (mkdocs nav homepage missing, test-glob matching `__init__.py`) were caught and fixed within ~3 min — exactly the kind of "feedback loops > heroics" the protocol prescribes.
+
+### Next week focus (Week 2: May 4-10)
+1. MPC MPCORB connector (bulk catalog ingestion, ~1.4M MBAs to Parquet).
+2. MPC NEOCP history connector (Vereš 2025 supplementary, ~24K labeled tracklets) — and Risk R-2 deconfliction.
+3. Provenance manifest end-to-end test against real ingested data.
+4. Storage layer schema for `neocp_candidates` and `mba_catalog` tables.
 
 ---
 
