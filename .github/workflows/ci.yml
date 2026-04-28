@@ -67,11 +67,11 @@ jobs:
 
       - name: Run property-based tests
         run: pytest tests/property -v
-        if: hashFiles('tests/property/*.py') != ''
+        if: hashFiles('tests/property/test_*.py') != ''
 
       - name: Run integration tests (no network)
         run: pytest tests/integration -v -m "not network"
-        if: hashFiles('tests/integration/*.py') != ''
+        if: hashFiles('tests/integration/test_*.py') != ''
 
       - name: Upload coverage
         uses: codecov/codecov-action@v4
