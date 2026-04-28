@@ -1,0 +1,125 @@
+site_name: neo-triage
+site_description: Bayesian prioritization framework for Near-Earth Object follow-up observations in the Rubin/LSST era
+site_url: https://Ricko12vPL.github.io/neo-triage/
+repo_name: Ricko12vPL/neo-triage
+repo_url: https://github.com/Ricko12vPL/neo-triage
+edit_uri: edit/main/docs/
+
+copyright: Copyright &copy; 2026 Kacper Saks. Code under MIT; documentation under CC-BY-4.0.
+
+theme:
+  name: material
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - navigation.indexes
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.code.annotate
+    - toc.follow
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  icon:
+    repo: fontawesome/brands/github
+
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          options:
+            show_root_heading: true
+            show_source: true
+            docstring_style: google
+            heading_level: 2
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+
+extra_javascript:
+  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
+
+nav:
+  - Home: index.md
+  - Overview:
+      - Executive Summary: 00-overview/EXECUTIVE_SUMMARY.md
+  - Product:
+      - PRD: 01-product/PRD.md
+      - User Research: 01-product/USER_RESEARCH.md
+  - Design:
+      - TDD (canonical): 02-design/TDD.md
+      - Design Decisions (ADRs): 02-design/DESIGN_DECISIONS.md
+  - Architecture:
+      - System Architecture: 03-architecture/SYSTEM_ARCHITECTURE.md
+      - Components: 03-architecture/COMPONENTS.md
+  - Data:
+      - Data Model: 04-data/DATA_MODEL.md
+      - Ingestion: 04-data/INGESTION.md
+      - Data Quality: 04-data/DATA_QUALITY.md
+      - Lineage: 04-data/LINEAGE.md
+  - ML:
+      - Model Card: 05-ml/MODEL_CARD.md
+      - Training: 05-ml/TRAINING.md
+      - Evaluation: 05-ml/EVALUATION.md
+      - Responsible AI: 05-ml/RESPONSIBLE_AI.md
+  - API:
+      - API Spec: 06-api/API_SPEC.md
+      - Client Guide: 06-api/CLIENT_GUIDE.md
+  - Security:
+      - Threat Model: 07-security/THREAT_MODEL.md
+      - Privacy: 07-security/PRIVACY.md
+      - Security Controls: 07-security/SECURITY_CONTROLS.md
+  - Operations:
+      - Runbook: 08-operations/RUNBOOK.md
+      - SLO: 08-operations/SLO.md
+      - Monitoring: 08-operations/MONITORING.md
+      - Incident Response: 08-operations/INCIDENT_RESPONSE.md
+  - Testing:
+      - Test Strategy: 09-testing/TEST_STRATEGY.md
+  - Launch:
+      - Launch Plan: 10-launch/LAUNCH_PLAN.md
+      - Post-Launch Review: 10-launch/POST_LAUNCH_REVIEW.md
+  - Governance:
+      - Code Review: 11-governance/CODE_REVIEW.md
+      - Release Process: 11-governance/RELEASE_PROCESS.md
+      - RFC Template: 11-governance/RFC_TEMPLATE.md
+  - Project Journal: 06_PROJECT_JOURNAL.md
+  - Glossary: 99-appendix/GLOSSARY.md
+  - References: 99-appendix/REFERENCES.md
+  - Changelog: 99-appendix/CHANGELOG.md

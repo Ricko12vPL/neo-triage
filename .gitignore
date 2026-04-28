@@ -1,0 +1,101 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Distribution / packaging
+.Python
+build/
+dist/
+downloads/
+eggs/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Editor / OS
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Testing / coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+*.cover
+
+# mypy / ruff caches
+.mypy_cache/
+.ruff_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# Documentation builds
+docs/_build/
+site/
+
+# Type stubs
+.dmypy.json
+dmypy.json
+
+# Data lakehouse (Parquet) — DO NOT COMMIT
+# Project standard: data lives outside the repo in a configured location
+data/raw/
+data/processed/
+data/features/
+data/cache/
+data/_manifest/
+
+# Model artifacts (large files, use Git LFS or external storage)
+models/
+*.safetensors
+*.pkl  # not allowed per ADR-005, but redundantly excluded
+
+# Logs / runs
+logs/
+runs/
+mlruns/
+
+# Local environment / secrets
+.env
+.env.local
+*.secrets
+config/local.yaml
+
+# Notebooks: outputs may contain secrets/data — strip before commit via nbstripout
+# See CONTRIBUTING.md for nbstripout setup
+
+# Paper build artifacts
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.pdf
+paper/*.synctex.gz
+paper/_minted-*
+
+# Profiling
+*.prof
+*.lprof
+.profile/
+
+# Session artifacts (Claude Code, Playwright MCP, archived sources)
+.claude/
+.playwright-mcp/
+.archive-*
